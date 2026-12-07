@@ -4,6 +4,7 @@ import { gsap, ScrollTrigger } from '../lib/gsap'
 import { HEADER_H } from '../lib/useScene'
 import { tl as tlira } from '../lib/util'
 import { Bloom, Daisy, Peony, Tulip } from './HeroScene'
+import type { SceneDrinks } from '../cafe/config'
 
 const INK = '#2A1B17'
 
@@ -49,7 +50,7 @@ const glasses: GlassProps[] = [
   { id: 'chai', layers: [{ y: 100, color: '#C58F5E' }], garnish: 'daisy', foam: '#EBD3B2' },
 ]
 
-export function DrinksScene({ drinks }: { drinks: Drink[] }) {
+export function DrinksScene({ drinks, cfg }: { drinks: Drink[]; cfg: SceneDrinks }) {
   const ref = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const st = useRef<ScrollTrigger | null>(null)
@@ -111,7 +112,7 @@ export function DrinksScene({ drinks }: { drinks: Drink[] }) {
     <section className="scene scene-drinks" ref={ref} aria-label="Kahve">
       <div className="scene-stick">
         <div className="scene-copy drink-copy">
-          <h2>Soğuk kahvelerin yanına bir çiçek</h2>
+          <h2>{cfg.title}</h2>
           <div className="drink-info" aria-live="polite">
             <h3>{d?.name}</h3>
             <p>{d?.note}</p>
@@ -123,7 +124,7 @@ export function DrinksScene({ drinks }: { drinks: Drink[] }) {
             ))}
           </div>
           <div className="hero-actions">
-            <Link className="btn btn-primary" to="/menu">Tüm içecekler</Link>
+            <Link className="btn btn-primary" to="/menu">{cfg.ctaLabel}</Link>
           </div>
         </div>
         <div className="drink-stage" ref={track}>

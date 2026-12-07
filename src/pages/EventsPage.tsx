@@ -2,9 +2,10 @@ import { Photo } from '../components/Photo'
 import { useEvents, useSettings } from '../lib/content'
 import { formatDate, todayISO } from '../lib/util'
 import { usePageMeta } from '../lib/usePageMeta'
+import { cafe } from '../cafe/config'
 
 export function EventsPage() {
-  usePageMeta('Etkinlikler', "Botta Bloom'da yaklaşan etkinlikler, atölyeler ve buluşmalar. Adana Cemalpaşa'da çiçekler ve kahve eşliğinde.")
+  usePageMeta(cafe.seo.events.title, cafe.seo.events.description)
   const { data: events, loading } = useEvents()
   const { data: s } = useSettings()
   const today = todayISO()

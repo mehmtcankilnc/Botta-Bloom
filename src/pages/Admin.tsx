@@ -9,6 +9,7 @@ import { MembersAdmin } from './admin/MembersAdmin'
 import { MenuAdmin } from './admin/MenuAdmin'
 import { SettingsAdmin } from './admin/SettingsAdmin'
 import { usePageMeta } from '../lib/usePageMeta'
+import { cafe } from '../cafe/config'
 
 const tabs = [
   { id: 'kasa', label: 'Kasa' },
@@ -19,7 +20,7 @@ const tabs = [
 ] as const
 
 export function AdminPage() {
-  usePageMeta('Yönetim', 'Botta Bloom yönetim paneli.', { noindex: true })
+  usePageMeta('Yönetim', `${cafe.name} yönetim paneli.`, { noindex: true })
   const { ready, user, isAdmin } = useAuth()
   const [tab, setTab] = useState<(typeof tabs)[number]['id']>('kasa')
 

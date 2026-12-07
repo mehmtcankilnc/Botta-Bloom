@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { cafe } from '../cafe/config'
 
 function setMeta(sel: string, attr: string, value: string) {
   const el = document.head.querySelector(sel)
@@ -8,7 +9,7 @@ function setMeta(sel: string, attr: string, value: string) {
 /** Sayfa başına başlık, açıklama ve canonical adresini günceller (tek sayfa uygulamada SEO için). */
 export function usePageMeta(title: string, description: string, opts: { noindex?: boolean } = {}) {
   useEffect(() => {
-    const full = title.includes('Botta Bloom') ? title : `${title} | Botta Bloom`
+    const full = title.includes(cafe.name) ? title : `${title} | ${cafe.name}`
     document.title = full
     const url = `${window.location.origin}${window.location.pathname}`
     setMeta('meta[name="description"]', 'content', description)

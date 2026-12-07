@@ -7,9 +7,10 @@ import { db, firebaseReady } from '../lib/firebase'
 import type { Campaign, UserCoupon } from '../lib/types'
 import { shortCode, todayISO } from '../lib/util'
 import { usePageMeta } from '../lib/usePageMeta'
+import { cafe } from '../cafe/config'
 
 export function RewardsPage() {
-  usePageMeta('Sadakat kartı', 'Botta Bloom damga kartın ve kuponların.', { noindex: true })
+  usePageMeta('Sadakat kartı', `${cafe.name} damga kartın ve kuponların.`, { noindex: true })
   const { ready, user, member } = useAuth()
   const { data: s } = useSettings()
   const { data: campaigns } = useCampaigns()

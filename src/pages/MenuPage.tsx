@@ -3,9 +3,10 @@ import { Photo } from '../components/Photo'
 import { useMenu, useSettings } from '../lib/content'
 import { tl } from '../lib/util'
 import { usePageMeta } from '../lib/usePageMeta'
+import { cafe } from '../cafe/config'
 
 export function MenuPage() {
-  usePageMeta('Menü', "Botta Bloom menüsü: taze demlenen kahveler, soğuk içecekler, el yapımı mini burger ve tatlılar. Adana Cemalpaşa'da.")
+  usePageMeta(cafe.seo.menu.title, cafe.seo.menu.description)
   const { data: menu, loading } = useMenu()
   const { data: s } = useSettings()
   const [cat, setCat] = useState('all')

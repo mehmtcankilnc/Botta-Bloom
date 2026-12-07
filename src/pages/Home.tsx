@@ -8,17 +8,10 @@ import { BurgerScene } from '../scenes/BurgerScene'
 import { DrinksScene, type Drink } from '../scenes/DrinksScene'
 import { HeroScene } from '../scenes/HeroScene'
 import { usePageMeta } from '../lib/usePageMeta'
-
-const drinkPlan: { match: string; note: string }[] = [
-  { match: 'Cold Brew', note: '18 saatte demlenir, portakal ve çubuk tarçınla servis edilir.' },
-  { match: 'Ice Latte', note: 'Espresso, süt ve bol buz.' },
-  { match: 'Ice Matcha Latte', note: 'Matcha ve soğuk süt.' },
-  { match: 'Ice Mocha', note: 'Espresso, çikolata ve süt.' },
-  { match: 'Ice Chai Latte', note: 'Tarçınla servis edilir.' },
-]
+import { cafe, type SceneConfig } from '../cafe/config'
 
 export function Home() {
-  usePageMeta("Botta Bloom | Adana Cemalpaşa'da kahve, mutfak ve çiçek", "Botta Bloom, Adana Cemalpaşa'da kahve, el yapımı mutfak ve çiçeklerin bir arada olduğu butik kafe. Menüyü inceleyin, etkinlikleri görün, damga kartıyla kahve kazanın.")
+  usePageMeta(cafe.seo.home.title, cafe.seo.home.description)
   const { data: s } = useSettings()
   const { data: menu } = useMenu()
   const { data: events } = useEvents()
@@ -30,19 +23,27 @@ export function Home() {
     return () => clearTimeout(t)
   }, [menu, events])
 
-  const burger = menu.items.find((i) => i.name === "Etli Mini Burger 5'li")
-  const drinks: Drink[] = drinkPlan.map((d) => {
-    const item = menu.items.find((i) => i.name === d.match)
-    return { name: item?.name ?? d.match, note: item?.description || d.note, price: item?.price }
-  })
+  const renderScene = (sc: SceneConfig, i: number) => {
+    switch (sc.type) {
+      case 'hero':
+        return <HeroScene key={i} title={s.heroTitle} text={s.heroText} name={s.name} />
+      case 'burger':
+        return <BurgerScene key={i} cfg={sc} price={menu.items.find((it) => it.name === sc.productName)?.price} />
+      case 'drinks': {
+        const drinks: Drink[] = sc.plan.map((d) => {
+          const item = menu.items.find((it) => it.name === d.match)
+          return { name: item?.name ?? d.match, note: item?.description || d.note, price: item?.price }
+        })
+        return <DrinksScene key={i} cfg={sc} drinks={drinks} />
+      }
+    }
+  }
   const featured = menu.items.filter((i) => i.featured && i.available).slice(0, 6)
   const upcoming = events.filter((e) => e.active && e.date >= todayISO()).slice(0, 3)
 
   return (
     <>
-      <HeroScene title={s.heroTitle} text={s.heroText} />
-      <BurgerScene price={burger?.price} />
-      <DrinksScene drinks={drinks} />
+      {cafe.scenes.map(renderScene)}
 
       <div className="scene scene-plain">
         <div className="wrap">

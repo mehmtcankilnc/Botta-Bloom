@@ -78,7 +78,7 @@ const stems = [
   'M300 520 C312 455 400 420 465 390',
 ]
 
-export function HeroScene({ title, text }: { title: string; text: string }) {
+export function HeroScene({ title, text, name }: { title: string; text: string; name: string }) {
   const ref = useRef<HTMLElement>(null)
 
   useScene(ref, (root, tl) => {
@@ -196,7 +196,7 @@ export function HeroScene({ title, text }: { title: string; text: string }) {
   }
 
   return (
-    <section className="scene scene-hero" ref={ref} aria-label="Botta Bloom">
+    <section className="scene scene-hero" ref={ref} aria-label={name}>
       <div className="scene-stick">
         <div className="scene-copy">
           <h1>{title}</h1>

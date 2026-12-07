@@ -3,19 +3,12 @@ import { Link } from 'react-router-dom'
 import { gsap } from '../lib/gsap'
 import { useScene } from '../lib/useScene'
 import { tl as tlira } from '../lib/util'
+import type { SceneBurger } from '../cafe/config'
 
 const INK = '#2A1B17'
 const BUN = '#C98B4A'
 
 
-const ingredients = [
-  { name: 'El yapımı mini ekmek', color: BUN },
-  { name: 'Botta özel sos', color: '#E8A27C' },
-  { name: 'Göbek marul', color: '#7C9A66' },
-  { name: 'Domates', color: '#C93A4A' },
-  { name: 'Cheddar', color: '#E9A23B' },
-  { name: 'El yapımı köfte, 150 gr', color: '#5A3326' },
-]
 
 function Layer({ id, y0, spread, children }: { id: string; y0: number; spread: number; children: React.ReactNode }) {
   return (
@@ -25,7 +18,8 @@ function Layer({ id, y0, spread, children }: { id: string; y0: number; spread: n
   )
 }
 
-export function BurgerScene({ price }: { price?: number }) {
+export function BurgerScene({ price, cfg }: { price?: number; cfg: SceneBurger }) {
+  const { ingredients } = cfg
   const ref = useRef<HTMLElement>(null)
 
   useScene(ref, (root, tl) => {
@@ -42,10 +36,8 @@ export function BurgerScene({ price }: { price?: number }) {
     <section className="scene scene-burger" ref={ref} aria-label="Mutfak">
       <div className="scene-stick">
         <div className="scene-copy">
-          <h2>Ekmeği de sosu da mutfakta</h2>
-          <p>
-            Mini burger'in her katı Botta mutfağında hazırlanıyor. Kaydırın, katlara bakın.
-          </p>
+          <h2>{cfg.title}</h2>
+          <p>{cfg.text}</p>
           <ul className="ing" aria-label="İçindekiler">
             {ingredients.map((i) => (
               <li key={i.name}>
@@ -55,8 +47,8 @@ export function BurgerScene({ price }: { price?: number }) {
             ))}
           </ul>
           <div className="hero-actions">
-            <Link className="btn btn-primary" to="/menu">Burgerleri gör</Link>
-            {price ? <span className="scene-price">5'li {tlira(price)}</span> : null}
+            <Link className="btn btn-primary" to="/menu">{cfg.ctaLabel}</Link>
+            {price ? <span className="scene-price">{cfg.priceLabel} {tlira(price)}</span> : null}
           </div>
         </div>
 
